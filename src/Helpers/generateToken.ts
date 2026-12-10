@@ -1,30 +1,18 @@
-import jwt from "jsonwebtoken";
-/**
- * 
- * Genera un token  JWT ()
- * 
- * @param properties 
- * @param key 
- * @param minutes 
- * @returns 
- */
+
+import jwt from 'jsonwebtoken';
+import { SECRET_KEY } from './jwtConfig';
 
 export interface TokenPayload {
     id: number | string;
-    // Otros campos relevantes
+    rol: string;
 }
 
-/*
-let generateToken = (payload: TokenPayload, key: string, minutes: number): string => jwt.sign({
-    exp: Math.floor(Date.now() / 1000) + (minutes * 60),
-    data: payload
-}, key);
-*/
-
-
-let generateToken = (properties: any, key: any, minutes: number) => jwt.sign({
-    exp: Math.floor(Date.now() / 1000) + (minutes * 60),
-    data: properties}, key
-);
+const generateToken = (properties: TokenPayload): string => {
+    return jwt.sign(
+        { data: properties },
+        SECRET_KEY,
+        { expiresIn: '2h' }
+    );
+};
 
 export default generateToken;
