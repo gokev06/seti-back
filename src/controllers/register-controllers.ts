@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import Register from '../Dto/registerDto';
 import UserService from '../services/userServices';
@@ -35,7 +34,7 @@ const register = async (req: Request, res: Response) => {
             });
         }
 
-        // Crear objeto de registro
+        // Crear objeto de registro (rol y estado toman sus valores por defecto: 'pasajero' y true)
         const newUser = new Register(
             nombreCompleto,
             documentoIdentidad,
@@ -44,7 +43,7 @@ const register = async (req: Request, res: Response) => {
             contrasenia
         );
 
-        // Registrar usuario en PostgreSQL
+        // Registrar usuario en PostgreSQL (id_usuario lo genera la BD)
         const user = await UserService.register(newUser);
 
         return res.status(201).json({

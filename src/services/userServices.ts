@@ -1,4 +1,3 @@
-
 import Auth from '../Dto/authDto';
 import Register from '../Dto/registerDto';
 import { pool } from '../Config/database';
@@ -9,7 +8,15 @@ class UserService {
     // REGISTRO DE USUARIOS
     static async register(user: Register) {
 
-        const { nombreCompleto, documentoIdentidad, email, numeroCelular, contrasenia } = user;
+        const {
+            nombreCompleto,
+            documentoIdentidad,
+            email,
+            numeroCelular,
+            contrasenia,
+            rol = 'PASAJERO',
+            estado = true
+        } = user;
 
         // Verificar si el correo o documento ya existen
         const existingUser = await pool.query(
@@ -31,11 +38,11 @@ class UserService {
         const result = await pool.query(
             `INSERT INTO public.usuarios
             (nombre_completo, documento_identidad, correo_electronico,
-             numero_celular, contrasena_hash)
-             VALUES ($1, $2, $3, $4, $5)
+             numero_celular, contrasena_hash, rol, estado)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
              RETURNING id_usuario, nombre_completo, documento_identidad,
-                       correo_electronico, numero_celular, rol`,
-            [nombreCompleto, documentoIdentidad, email, numeroCelular, contraseniaHash]
+                       correo_electronico, numero_celular, rol, estado`,
+            [nombreCompleto, documentoIdentidad, email, numeroCelular, contraseniaHash, rol, estado]
         );
 
         return result.rows[0];
