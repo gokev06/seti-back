@@ -4,7 +4,8 @@ import express from 'express';
 import {
     obtenerRutas,
     agregarRuta,
-    eliminarRuta
+    eliminarRuta,
+    obtenerFlotaEnMovimiento
 } from '../controllers/rutas-controllers';
 
 import {
@@ -36,5 +37,7 @@ router.delete(
     permitirRoles('ADMIN'),
     eliminarRuta
 );
+
+router.get('/rutas/flota-activa', obtenerFlotaEnMovimiento);
 
 export default router;

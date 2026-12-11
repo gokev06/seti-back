@@ -124,4 +124,29 @@ export const eliminarRuta = async (req: Request, res: Response) => {
             message: 'Error al eliminar la ruta'
         });
     }
+
+    
+};
+
+
+// Consultar flota en movimiento
+export const obtenerFlotaEnMovimiento = async (req: Request, res: Response) => {
+  try {
+    const totalBuses = await RutasService.obtenerFlotaEnMovimiento();
+
+    return res.status(200).json({
+      status: 'success',
+      message: 'Flota en movimiento consultada correctamente',
+      data: {
+        buses_en_movimiento: totalBuses,
+      },
+    });
+  } catch (error) {
+    console.error('Error al consultar flota en movimiento:', error);
+
+    return res.status(500).json({
+      status: 'error',
+      message: 'Error al consultar la flota en movimiento',
+    });
+  }
 };

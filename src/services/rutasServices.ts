@@ -64,6 +64,17 @@ class RutasService {
 
         return resultado.rows[0];
     }
+
+    static async obtenerFlotaEnMovimiento(): Promise<number> {
+    const query = `
+      SELECT COALESCE(SUM(buses_activos), 0)::int AS total_buses
+      FROM rutas
+      WHERE estado = true;
+    `;
+
+    const result = await pool.query(query);
+    return Number(result.rows[0]?.total_buses ?? 0);
+  }
 }
 
 export default RutasService;
